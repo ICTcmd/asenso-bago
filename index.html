@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#D97732" />
@@ -2731,22 +2732,22 @@
     const targetSidebar = document.querySelector(`.sidebar-link[data-page="${pageId}"]`);
     if (targetSidebar) targetSidebar.classList.add('active');
 
-    // Load City News & Facebook SDK when News page is opened
-    if (pageId === 'page-news') {
+    // Load City News & Facebook SDK once when News page is opened
+    if (pageId === 'page-news' && !window._newsLoaded) {
+      window._newsLoaded = true;
       loadCityNews();
       loadFbSdk();
     }
 
-    // Trigger tourism card animations when visiting tourism page
-    if (pageId === 'page-tourism') {
-      setTimeout(() => {
-        const page = document.getElementById('page-tourism');
-        if (page) {
-          page.querySelectorAll('.tourism-card').forEach((card, i) => {
-            setTimeout(() => card.classList.add('animate-in'), i * 60);
-          });
-        }
-      }, 100);
+    // Trigger tourism card animations immediately (once)
+    if (pageId === 'page-tourism' && !window._tourismAnimated) {
+      window._tourismAnimated = true;
+      const page = document.getElementById('page-tourism');
+      if (page) {
+        page.querySelectorAll('.tourism-card').forEach((card) => {
+          card.classList.add('animate-in');
+        });
+      }
     }
   }
 

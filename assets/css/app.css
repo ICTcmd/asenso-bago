@@ -340,15 +340,16 @@ body {
 }
 .page.active {
   display: flex;
-  animation: pageFadeIn 0.2s ease-out;
 }
 .page > * {
   flex-shrink: 0;
 }
 
-@keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+.brgy-card,
+.news-card,
+.service-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 220px;
 }
 
 /* ── Bottom Nav ── */
@@ -360,9 +361,7 @@ body {
   -webkit-transform: translateX(-50%) translateZ(0) !important;
   width: 100%;
   max-width: 100%;
-  background: var(--color-bg-elevated);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.97);
   border-top: 1px solid var(--color-border-light);
   display: flex;
   z-index: 10000 !important; /* Higher than chatbot to ensure always visible */
